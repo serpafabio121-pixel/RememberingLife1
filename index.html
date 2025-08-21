@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía rápida del Alzheimer — Entrada intuitiva</title>
+  <meta name="description" content="Página introductoria e intuitiva sobre el Alzheimer: qué es, señales tempranas, mitos y cómo ayudar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e1420;         /* fondo profundo */
+      --bg-soft:#141b2a;    /* tarjetas */
+      --primary:#7cc5ff;    /* acentos */
+      --primary-strong:#4fb1ff;
+      --text:#e7ecf3;       /* texto principal */
+      --muted:#a9b3c4;      /* texto secundario */
+      --success:#65d19e;
+      --warning:#ffd166;
+      --danger:#ff7b7b;
+      --card-radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:radial-gradient(1200px 800px at 80% -10%, rgba(76,145,255,.15), rgba(0,0,0,0)) ,
+                 radial-gradient(900px 700px at -10% 20%, rgba(101,209,158,.10), rgba(0,0,0,0)) ,
+                 var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--primary)}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    /* Navbar */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(8px);
+      background:linear-gradient(180deg, rgba(20,27,42,.85), rgba(20,27,42,.6));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),#65d19e);border-radius:10px;box-shadow:var(--shadow)}
+    .nav a{opacity:.9;text-decoration:none;font-weight:600}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap}
+
+    /* Hero */
+    .hero{padding:60px 0}
+    .hero h1{font-size:clamp(28px,4.5vw,48px);line-height:1.1;margin:0 0 12px}
+    .hero p{color:var(--muted);font-size:clamp(16px,2.2vw,19px);max-width:850px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .btn{background:var(--primary);color:#0a1020;border:none;padding:12px 18px;border-radius:14px;font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.secondary{background:#1c2538;color:var(--text);border:1px solid rgba(255,255,255,.08)}
+
+    /* Grid cards */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin:28px 0}
+    .card{background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);border-radius:var(--card-radius);padding:20px;box-shadow:var(--shadow)}
+    .span-4{grid-column:span 4}
+    .span-6{grid-column:span 6}
+    .span-8{grid-column:span 8}
+    .span-12{grid-column:1/-1}
+    @media (max-width:900px){
+      .span-4,.span-6,.span-8{grid-column:1/-1}
+    }
+
+    h2{font-size:clamp(22px,3.5vw,28px);margin:.2rem 0 1rem}
+    h3{margin:0 0 .6rem}
+    .muted{color:var(--muted)}
+
+    /* Listas bonitas */
+    .checklist{list-style:none;padding:0;margin:0}
+    .checklist li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#192238;border:1px solid rgba(255,255,255,.06);margin:.5rem 0}
+    .check{width:24px;height:24px;border-radius:8px;display:inline-grid;place-items:center;font-size:14px;background:#0f1726;border:1px solid rgba(255,255,255,.08)}
+
+    /* Comparativa */
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.12);background:#0f1726;color:var(--muted)}
+    .ok{border-color:rgba(101,209,158,.35);color:var(--success)}
+    .warn{border-color:rgba(255,123,123,.35);color:var(--danger)}
+    @media (max-width:850px){.compare{grid-template-columns:1fr}}
+
+    /* Accordion */
+    details{background:#141d30;border:1px solid rgba(255,255,255,.07);padding:16px;border-radius:14px}
+    summary{cursor:pointer;font-weight:700}
+    details + details{margin-top:10px}
+
+    /* Mitos */
+    .myths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .myth{position:relative;overflow:hidden}
+    .tag{font-size:11px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;display:inline-block;color:var(--muted)}
+    .fact{border-color:rgba(101,209,158,.45);color:var(--success)}
+    @media (max-width:900px){.myths{grid-template-columns:1fr}}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:20px}
+    .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(var(--primary), transparent)}
+    .tl-item{position:relative;margin:10px 0 14px 0;padding-left:16px}
+    .dot{position:absolute;left:-1px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--primary)}
+
+    /* Footer */
+    footer{margin:40px 0;color:var(--muted);font-size:14px}
+
+    /* Small helper */
+    .kbd{background:#10182a;border:1px solid rgba(255,255,255,.18);padding:2px 6px;border-radius:6px;font-family:ui-monospace, monospace;font-size:12px}
+
+    /* Progress */
+    .progress{background:#0f1626;border-radius:999px;border:1px solid rgba(255,255,255,.08);height:12px;overflow:hidden}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--success),var(--primary));transition:width .3s ease}
+
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> Guía Alzheimer</div>
+      <div class="nav-links">
+        <a href="#quees">¿Qué es?</a>
+        <a href="#senales">Señales</a>
+        <a href="#ayuda">Cómo ayudar</a>
+        <a href="#mitos">Mitos</a>
+        <a href="#recursos">Recursos</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="container hero">
+    <span class="chip">Entrada intuitiva</span>
+    <h1>Alzheimer, explicado fácil</h1>
+    <p>
+      El Alzheimer es un trastorno neurodegenerativo que afecta principalmente la memoria y otras funciones cognitivas. Esta página te ofrece una
+      <strong>visión simple y práctica</strong>: qué observar, cómo diferenciar señales normales de alerta y <strong>cómo apoyar</strong> a una persona y su familia.
+    </p>
+    <div class="cta">
+      <a class="btn" href="#senales">Ver señales tempranas</a>
+      <a class="btn secondary" href="#quees">Entender lo básico</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- QUÉ ES -->
+    <section id="quees" class="grid">
+      <article class="card span-8">
+        <h2>¿Qué es el Alzheimer?</h2>
+        <p class="muted">Es la forma más común de demencia. Se caracteriza por cambios progresivos en el cerebro que dificultan recordar, pensar y realizar actividades diarias.</p>
+        <ul class="checklist" aria-label="Características clave">
+          <li><span class="check">🧠</span> <strong>Progresivo:</strong> los síntomas suelen avanzar lentamente a lo largo de los años.</li>
+          <li><span class="check">🧭</span> <strong>Impacta la vida diaria:</strong> con el tiempo interfiere con tareas habituales como pagar cuentas o seguir una receta.</li>
+          <li><span class="check">👪</span> <strong>Afecta a la familia:</strong> requiere organización, empatía y redes de apoyo.</li>
+        </ul>
+      </article>
+      <aside class="card span-4">
+        <h3>Dato rápido</h3>
+        <p class="muted">No toda pérdida de memoria es Alzheimer. El envejecimiento normal puede traer “despistes” leves que <em>no</em> impiden la vida diaria.</p>
+        <div class="progress" aria-label="Progreso de tu checklist" title="Marca tus observaciones abajo">
+          <div class="bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <small class="muted">Progreso de observaciones marcadas</small>
+      </aside>
+    </section>
+
+    <!-- SEÑALES TEMPRANAS -->
+    <section id="senales" class="grid">
+      <article class="card span-6">
+        <h2>Señales tempranas de alerta</h2>
+        <p class="muted">Estas señales <strong>no</strong> confirman un diagnóstico por sí solas, pero justifican consultar.</p>
+        <form id="signals">
+          <label class="checklist">
+            <li><input type="checkbox" name="s" value="1" /> Dificultad para recordar eventos recientes o repetir las mismas preguntas varias veces.</li>
+            <li><input type="checkbox" name="s" value="1" /> Problemas para planear, manejar cuentas o seguir pasos conocidos.</li>
+            <li><input type="checkbox" name="s" value="1" /> Desorientación en lugares conocidos o confusión con fechas.</li>
+            <li><input type="checkbox" name="s" value="1" /> Cambios de ánimo, irritabilidad o retraimiento social.</li>
+            <li><input type="checkbox" name="s" value="1" /> Dificultad para encontrar palabras comunes o seguir conversaciones.</li>
+          </label>
+        </form>
+        <p class="muted"><span class="kbd">Consejo</span> Registra ejemplos concretos (qué pasó, cuándo, cuánto duró). Será útil en la consulta.</p>
+      </article>
+      <article class="card span-6">
+        <h2>¿Envejecimiento normal o señal de alerta?</h2>
+        <div class="compare">
+          <div class="card">
+            <span class="chip ok">Envejecimiento típico</span>
+            <ul class="checklist">
+              <li><span class="check">⏱️</span> Olvidar una cita ocasionalmente, pero recordarla más tarde.</li>
+              <li><span class="check">🔎</span> Perder objetos a veces, pero encontrarlos al repasar pasos.</li>
+              <li><span class="check">💬</span> Buscar palabras de vez en cuando sin afectar la comunicación.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="chip warn">Posible alerta</span>
+            <ul class="checklist">
+              <li><span class="check">📆</span> Olvidar fechas/eventos frecuentemente y depender de notas o familiares.</li>
+              <li><span class="check">🗺️</span> Perderse en lugares conocidos.</li>
+              <li><span class="check">🍳</span> Abandonar tareas a medio hacer (p. ej., cocinar) por olvidar los pasos.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CÓMO AYUDAR (accordion) -->
+    <section id="ayuda" class="grid">
+      <article class="card span-12">
+        <h2>Cómo ayudar en el día a día</h2>
+        <details>
+          <summary>Comunicación clara y calma</summary>
+          <p>Habla despacio, frases cortas y una idea a la vez. Evita corregir con dureza. Valida emociones antes de redirigir.</p>
+        </details>
+        <details>
+          <summary>Rutinas y seguridad</summary>
+          <p>Establece horarios consistentes. Etiqueta cajones/puertas. Revisa riesgos en cocina y baño. Guarda duplicados de llaves.</p>
+        </details>
+        <details>
+          <summary>Actividades significativas</summary>
+          <p>Fomenta actividades que la persona aún disfruta (música, fotos, jardinería ligera). Adaptar > prohibir.</p>
+        </details>
+        <details>
+          <summary>Cuidador: cuida también de ti</summary>
+          <p>Organiza relevo con familia/amigos. Busca grupos de apoyo. Descanso y alimentación son parte del plan.</p>
+        </details>
+      </article>
+    </section>
+
+    <!-- MITOS -->
+    <section id="mitos" class="grid">
+      <article class="span-12">
+        <h2>Mitos y realidades</h2>
+      </article>
+      <div class="myths span-12">
+        <div class="card myth">
+          <span class="tag">Mito</span>
+          <h3>“Es normal de la edad”</h3>
+          <p class="muted">No. El envejecimiento normal no impide la vida diaria ni causa desorientación constante.</p>
+        </div>
+        <div class="card myth">
+          <span class="tag">Mito</span>
+          <h3>“Solo afecta la memoria”</h3>
+          <p class="muted">También impacta el razonamiento, el lenguaje, el estado de ánimo y la conducta.</p>
+        </div>
+        <div class="card myth">
+          <span class="tag fact">Realidad</span>
+          <h3>“El diagnóstico temprano ayuda”</h3>
+          <p class="muted">Permite planear, tratar síntomas, optimizar seguridad y acceder a apoyos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="grid">
+      <article class="card span-12">
+        <h2>Progresión típica (resumen)</h2>
+        <div class="timeline">
+          <div class="tl-item"><div class="dot"></div>
+            <strong>Etapa temprana:</strong> olvidos recientes, dificultad para planificar, cambios leves de ánimo.
+          </div>
+          <div class="tl-item"><div class="dot"></div>
+            <strong>Etapa intermedia:</strong> mayor desorientación, requiere ayuda en actividades; lenguaje y conducta más afectados.
+          </div>
+          <div class="tl-item"><div class="dot"></div>
+            <strong>Etapa avanzada:</strong> dependencia amplia para el cuidado; comunicación limitada.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="grid">
+      <article class="card span-6">
+        <h2>Qué llevar a la consulta</h2>
+        <ul class="checklist">
+          <li><span class="check">📒</span> Lista de síntomas con ejemplos y fechas.</li>
+          <li><span class="check">💊</span> Medicamentos actuales (dosis y horarios).</li>
+          <li><span class="check">🧾</span> Antecedentes médicos y familiares relevantes.</li>
+          <li><span class="check">👤</span> Acompañante que aporte observaciones.</li>
+        </ul>
+      </article>
+      <article class="card span-6">
+        <h2>Apoyo y enlaces</h2>
+        <p class="muted">Busca asociaciones locales de Alzheimer o grupos de cuidadores en tu ciudad. También puedes consultar portales de salud confiables.</p>
+        <ul>
+          <li>Ministerio/Secretaría de Salud de tu país/ciudad</li>
+          <li>Asociaciones de Alzheimer (capítulos locales)</li>
+          <li>Centros de atención al adulto mayor</li>
+        </ul>
+      </article>
+    </section>
+
+    
+  <main class="container">
+    <!-- Proyecto Interactivo mejorado -->
+    <section id="proyecto" class="card hidden">
+      
+      <p>Un espacio digital con secciones educativas y juegos cognitivos.</p>
+      <h3>📌 Introducción</h3><p>Se desarrolló esta página web como recurso de apoyo para familiares y cuidadores.</p>
+      <h3>💡 Justificación</h3><p>El Alzheimer requiere herramientas accesibles y prácticas que fortalezcan la memoria y ofrezcan acompañamiento.</p>
+      <h3>❓ Problema</h3><p>Existen pocas plataformas gratuitas con enfoque cercano e intuitivo.</p>
+      <h3>🎯 Objetivo General</h3><p>Implementar una web interactiva con juegos y recursos educativos.</p>
+      <h3>🔹 Objetivos Específicos</h3>
+      <ul><li>Diseñar una interfaz clara y simple.</li><li>Ofrecer juegos de memoria y atención.</li><li>Recolectar retroalimentación de usuarios.</li></ul>
+      <h3>📚 Bibliografía</h3>
+      <ul>
+        <li>Belt, Arthur J. (2016). <i>Alzheimer día a día</i>.</li>
+        <li>Bredesen, Dale (2017). <i>Alto al Alzheimer</i>.</li>
+        <li>Molinuevo, José Luis (2012). <i>Vivir con el Alzheimer</i>.</li>
+      </ul>
+      <button class="btn" onclick="showSection('juegos')">Comenzar Juegos</button>
+    </section>
+
+    <!-- Menú Juegos -->
+    <section id="juegos" class="card hidden">
+      <h2>🎮 Juegos</h2>
+      <button class="btn" onclick="showSection('memoria')">Juego de Memoria</button>
+      <button class="btn" onclick="showSection('simon')">Juego Simon</button>
+    </section>
+
+    <!-- Juego Memoria -->
+    <section id="memoria" class="card hidden">
+      <h2>🧩 Juego de Memoria</h2>
+      <div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
+      <p>Movimientos: <span id="moves">0</span> | Aciertos: <span id="matches">0</span></p>
+      <button class="btn" onclick="initMemory()">🔄 Reiniciar</button>
+      
+    </section>
+
+    <!-- Juego Simon -->
+    <section id="simon" class="card hidden">
+      <h2>🔊 Juego Simon</h2>
+      <button class="btn" onclick="simon.start()">Comenzar</button>
+      <div>
+        <div class="sbtn s0" data-id="0"></div>
+        <div class="sbtn s1" data-id="1"></div>
+        <div class="sbtn s2" data-id="2"></div>
+        <div class="sbtn s3" data-id="3"></div>
+      </div>
+      <p>Puntaje: <span id="simonScore">0</span></p>
+      <button class="btn" onclick="simon.start()">🔄 Reiniciar</button>
+      
+    </section>
+  </main>
+</main>
+
+  <script>
+    // Actualiza barra de progreso según checks marcados
+    const form = document.getElementById('signals');
+    const bar = document.getElementById('progressBar');
+    function updateProgress(){
+      if(!form) return;
+      const boxes = [...form.querySelectorAll('input[type="checkbox"]')];
+      const total = boxes.length || 1;
+      const checked = boxes.filter(b=>b.checked).length;
+      const pct = Math.round((checked/total)*100);
+      bar.style.width = pct + '%';
+      bar.setAttribute('aria-valuenow', pct);
+      bar.title = pct + '% de observaciones marcadas';
+    }
+    form?.addEventListener('change', updateProgress);
+    updateProgress();
+
+    // Suavizar scroll en anclas
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      })
+    });
+  </script>
+
+<script>
+// Control de secciones
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Juego Memoria
+const memorySymbols = ['🍎','🍌','🍇','🍓','🍒','🍑','🍉','🍍'];
+let memoryBoard, movesEl, matchesEl;
+let firstCard = null, secondCard = null, lock = false, moves = 0, matches = 0;
+
+function initMemory(){
+  memoryBoard = document.getElementById('memoryBoard');
+  movesEl = document.getElementById('moves');
+  matchesEl = document.getElementById('matches');
+  memoryBoard.innerHTML = '';
+  moves = 0; matches = 0;
+  movesEl.textContent = moves;
+  matchesEl.textContent = matches;
+
+  const cards = [...memorySymbols, ...memorySymbols].sort(()=>Math.random()-0.5);
+  cards.forEach(symbol=>{
+    const div = document.createElement('div');
+    div.textContent = '❓';
+    div.dataset.symbol = symbol;
+    div.style.fontSize = '32px';
+    div.style.background = '#1c2538';
+    div.style.display = 'flex';
+    div.style.justifyContent = 'center';
+    div.style.alignItems = 'center';
+    div.style.height = '60px';
+    div.style.borderRadius = '12px';
+    div.style.cursor = 'pointer';
+    div.onclick = ()=>flipCard(div);
+    memoryBoard.appendChild(div);
+  });
+}
+
+function flipCard(card){
+  if(lock || card === firstCard || card.textContent !== '❓') return;
+  card.textContent = card.dataset.symbol;
+  if(!firstCard){
+    firstCard = card;
+  } else {
+    secondCard = card;
+    moves++;
+    movesEl.textContent = moves;
+    if(firstCard.dataset.symbol === secondCard.dataset.symbol){
+      matches++;
+      matchesEl.textContent = matches;
+      firstCard = null; secondCard = null;
+    } else {
+      lock = true;
+      setTimeout(()=>{
+        firstCard.textContent = '❓';
+        secondCard.textContent = '❓';
+        firstCard = null; secondCard = null;
+        lock = false;
+      }, 800);
+    }
+  }
+}
+
+// Juego Simon
+const simon = {
+  sequence: [],
+  userSeq: [],
+  score: 0,
+  buttons: [],
+  start(){
+    this.sequence = [];
+    this.userSeq = [];
+    this.score = 0;
+    document.getElementById('simonScore').textContent = this.score;
+    this.nextRound();
+  },
+  nextRound(){
+    const next = Math.floor(Math.random()*4);
+    this.sequence.push(next);
+    this.userSeq = [];
+    this.playSequence();
+  },
+  playSequence(){
+    let i = 0;
+    const interval = setInterval(()=>{
+      this.flash(this.sequence[i]);
+      i++;
+      if(i >= this.sequence.length) clearInterval(interval);
+    }, 800);
+  },
+  flash(id){
+    const btn = document.querySelector('.sbtn.s'+id);
+    if(btn){
+      btn.style.opacity = '1';
+      setTimeout(()=>btn.style.opacity='0.6', 400);
+    }
+  },
+  press(id){
+    this.userSeq.push(id);
+    const idx = this.userSeq.length-1;
+    if(this.userSeq[idx] !== this.sequence[idx]){
+      alert('Fallaste! Puntuación: '+this.score);
+      return;
+    }
+    if(this.userSeq.length === this.sequence.length){
+      this.score++;
+      document.getElementById('simonScore').textContent = this.score;
+      setTimeout(()=>this.nextRound(), 1000);
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.sbtn').forEach(btn=>{
+    btn.style.width='80px'; btn.style.height='80px';
+    btn.style.display='inline-block';
+    btn.style.margin='6px'; btn.style.borderRadius='12px';
+    btn.style.opacity='0.6';
+    const id = parseInt(btn.dataset.id);
+    const colors=['#ff595e','#ffca3a','#8ac926','#1982c4'];
+    btn.style.background=colors[id];
+    btn.addEventListener('click', ()=>simon.press(id));
+  });
+  if(document.getElementById('memoryBoard')) initMemory();
+});
+</script>
+
+</body>
+</html>
